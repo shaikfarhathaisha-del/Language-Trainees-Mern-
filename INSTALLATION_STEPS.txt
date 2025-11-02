@@ -1,0 +1,204 @@
+═══════════════════════════════════════════════════════════════════
+  LEARNOVA - INSTALLATION STEPS WITH MONGODB AUTHENTICATION
+═══════════════════════════════════════════════════════════════════
+
+📋 WHAT WAS ADDED:
+
+✅ Backend Server (server.js)
+   - Express.js server with MongoDB connection
+   - User authentication with JWT tokens
+   - Password hashing with bcrypt
+   - RESTful API endpoints
+
+✅ Database Integration
+   - MongoDB for storing user data
+   - User schema with history and badges
+   - Secure password storage
+
+✅ Authentication System
+   - Signup page with validation
+   - Login page with error handling
+   - JWT token management
+   - Protected API routes
+
+✅ Updated Frontend
+   - New auth pages (signup/login)
+   - API integration with fetch
+   - Error message displays
+   - Auto-login on page refresh
+
+✅ Configuration Files
+   - package.json with dependencies
+   - .env.example for environment variables
+   - .gitignore for security
+   - Updated README.md
+
+═══════════════════════════════════════════════════════════════════
+  INSTALLATION INSTRUCTIONS
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: Install Node.js
+------------------------
+Download from: https://nodejs.org/
+Install version 14 or higher
+
+STEP 2: Install Dependencies
+-----------------------------
+Open terminal in project folder and run:
+> npm install
+
+This will install:
+- express (web server)
+- mongoose (MongoDB driver)
+- bcryptjs (password hashing)
+- jsonwebtoken (JWT authentication)
+- cors (cross-origin requests)
+- dotenv (environment variables)
+
+STEP 3: Set Up MongoDB
+----------------------
+Choose ONE option:
+
+OPTION A - MongoDB Atlas (Cloud - Recommended):
+1. Go to: https://www.mongodb.com/cloud/atlas
+2. Create free account
+3. Create new cluster (M0 Free tier)
+4. Click "Connect" → "Connect your application"
+5. Copy connection string
+
+OPTION B - Local MongoDB:
+1. Download: https://www.mongodb.com/try/download/community
+2. Install MongoDB
+3. Start service:
+   Windows: net start MongoDB
+   Mac/Linux: sudo systemctl start mongod
+
+STEP 4: Create .env File
+-------------------------
+Create a file named ".env" in the project root with:
+
+MONGODB_URI=mongodb://localhost:27017/learnova
+JWT_SECRET=change-this-to-a-random-secret-key
+PORT=3000
+
+(Replace MONGODB_URI with your Atlas connection string if using cloud)
+
+STEP 5: Start the Server
+-------------------------
+> npm start
+
+You should see:
+✅ Connected to MongoDB
+🚀 Server running on http://localhost:3000
+
+STEP 6: Open in Browser
+------------------------
+Navigate to: http://localhost:3000
+
+═══════════════════════════════════════════════════════════════════
+  USAGE INSTRUCTIONS
+═══════════════════════════════════════════════════════════════════
+
+FIRST TIME USERS:
+1. Click "Sign Up" button
+2. Enter username (min 3 characters)
+3. Enter email address
+4. Create password (min 6 characters)
+5. Confirm password
+6. Click "Sign Up"
+7. You'll be automatically logged in!
+
+RETURNING USERS:
+1. Click "Login" button
+2. Enter your email
+3. Enter your password
+4. Click "Login"
+5. Your progress will be loaded from database
+
+FEATURES:
+✓ All progress saved to MongoDB database
+✓ Access your account from any device
+✓ History and badges synced automatically
+✓ Secure password storage with encryption
+✓ JWT token authentication
+
+═══════════════════════════════════════════════════════════════════
+  API ENDPOINTS
+═══════════════════════════════════════════════════════════════════
+
+Authentication:
+POST   /api/auth/signup    - Create new account
+POST   /api/auth/login     - Login to existing account
+
+User Data (requires JWT token):
+GET    /api/user/profile   - Get user profile
+POST   /api/user/history   - Add history entry
+POST   /api/user/badges    - Add badge
+DELETE /api/user/history   - Clear history
+DELETE /api/user/badges    - Clear badges
+
+═══════════════════════════════════════════════════════════════════
+  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+Problem: "Cannot find module 'express'"
+Solution: Run "npm install" again
+
+Problem: "MongooseServerSelectionError"
+Solution: Check MongoDB is running and connection string is correct
+
+Problem: "Port 3000 already in use"
+Solution: Change PORT in .env file to 3001 or another number
+
+Problem: "Invalid token" errors
+Solution: Logout and login again to get a fresh token
+
+═══════════════════════════════════════════════════════════════════
+  FILE STRUCTURE
+═══════════════════════════════════════════════════════════════════
+
+Language-learner-main/
+├── server.js              ← Backend server (NEW)
+├── package.json           ← Dependencies (NEW)
+├── .env.example           ← Environment template (NEW)
+├── .gitignore             ← Git ignore rules (NEW)
+├── index.html             ← Frontend (UPDATED with auth pages)
+├── script.js              ← Frontend logic (UPDATED with API calls)
+├── style.css              ← Styling (UPDATED with auth styles)
+├── README.md              ← Full documentation (UPDATED)
+├── SETUP_GUIDE.md         ← Quick setup guide (NEW)
+└── INSTALLATION_STEPS.txt ← This file (NEW)
+
+═══════════════════════════════════════════════════════════════════
+  DEVELOPMENT COMMANDS
+═══════════════════════════════════════════════════════════════════
+
+npm start       - Start production server
+npm run dev     - Start development server (auto-restart)
+
+═══════════════════════════════════════════════════════════════════
+  SECURITY NOTES
+═══════════════════════════════════════════════════════════════════
+
+✓ Passwords are hashed with bcrypt (never stored in plain text)
+✓ JWT tokens expire after 7 days
+✓ API routes are protected with authentication middleware
+✓ .env file is in .gitignore (never commit secrets)
+✓ CORS enabled for cross-origin requests
+
+═══════════════════════════════════════════════════════════════════
+  NEXT STEPS
+═══════════════════════════════════════════════════════════════════
+
+1. Create your .env file with MongoDB connection
+2. Run "npm install"
+3. Run "npm start"
+4. Open http://localhost:3000
+5. Create an account and start learning!
+
+For detailed documentation, see README.md
+For quick setup, see SETUP_GUIDE.md
+
+═══════════════════════════════════════════════════════════════════
+
+Made with ❤️ for language learners worldwide 🌸

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Learnova - Language Learner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <span class="logo-icon">🌸</span>
+      <span class="logo-text">Learnova</span>
+      <span class="logo-tagline">Learn Languages Beautifully</span>
+    </div>
+    <ul class="nav-links">
+      <li class="dropdown">
+        <button class="dropbtn"><span class="icon">🌍</span> Language <span class="arrow">▾</span></button>
+        <ul class="dropdown-menu">
+          <li onclick="switchLanguage('Korean')"><span class="flag">🇰🇷</span> Korean</li>
+          <li onclick="switchLanguage('Japanese')"><span class="flag">🇯🇵</span> Japanese</li>
+          <li onclick="switchLanguage('Chinese')"><span class="flag">🇨🇳</span> Chinese</li>
+          <li onclick="switchLanguage('French')"><span class="flag">🇫🇷</span> French</li>
+          <li onclick="switchLanguage('Spanish')"><span class="flag">🇪🇸</span> Spanish</li>
+        </ul>
+      </li>
+      <li><button onclick="openHistoryModal()"><span class="icon">📚</span> History</button></li>
+      <li><button onclick="openBadgesModal()"><span class="icon">🏅</span> Badges</button></li>
+      <li class="auth-buttons-nav" id="authNavButtons">
+        <button class="btn-login" onclick="showLoginModal()"><span class="icon">🔐</span> Login</button>
+        <button class="btn-signup" onclick="showSignupModal()"><span class="icon">📝</span> Sign Up</button>
+      </li>
+      <li id="userNavSection" style="display:none;">
+        <button class="btn-user" onclick="toggleUserMenu()">
+          <span class="icon">👤</span> 
+          <span id="navUsername"></span>
+          <span class="arrow">▾</span>
+        </button>
+        <ul class="dropdown-menu user-menu">
+          <li onclick="openProfileModal()"><span class="icon">👤</span> Profile</li>
+          <li onclick="logout()"><span class="icon">🚪</span> Logout</li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="container" id="app">
+    <!-- Welcome Page (Static - No Login Required) -->
+    <section id="welcomePage" class="page">
+      <div class="hero-section">
+        <h1 class="hero-title">Welcome to Learnova 🌸</h1>
+        <p class="hero-subtitle">Master 5 Languages with Interactive Lessons & Quizzes</p>
+        <p class="hero-description">Start learning immediately - no account required! Create an account to save your progress.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary btn-large" onclick="startAsGuest()">
+            <span class="icon">🚀</span> Start Learning Now
+          </button>
+          <button class="btn-secondary btn-large" onclick="showSignupModal()">
+            <span class="icon">📝</span> Create Account
+          </button>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-icon">🌍</span>
+            <h3>5 Languages</h3>
+            <p>Korean, Japanese, Chinese, French, Spanish</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">📚</span>
+            <h3>25 Lessons</h3>
+            <p>Structured learning path for each language</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🎯</span>
+            <h3>Interactive Quizzes</h3>
+            <p>Test your knowledge after each lesson</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🏅</span>
+            <h3>Earn Badges</h3>
+            <p>Track your achievements and progress</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Language Selection -->
+    <section id="languagePage" class="page" style="display:none;">
+      <h2>Select a Language</h2>
+      <select id="language">
+        <option value="" disabled selected>-- Choose a language --</option>
+        <option value="Korean">🇰🇷 Korean</option>
+        <option value="Japanese">🇯🇵 Japanese</option>
+        <option value="Chinese">🇨🇳 Chinese</option>
+        <option value="French">🇫🇷 French</option>
+        <option value="Spanish">🇪🇸 Spanish</option>
+      </select>
+      <br />
+      <button onclick="goToLevel()">Next</button>
+    </section>
+
+    <!-- Level Selection -->
+    <section id="levelPage" class="page" style="display:none;">
+      <h2>Select Level</h2>
+      <select id="level">
+        <option value="" disabled selected>-- Choose level --</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+      <br />
+      <button onclick="startLesson()">Start Lesson</button>
+    </section>
+
+    <!-- Lesson Page -->
+    <section id="lessonPage" class="page" style="display:none;">
+      <div class="lesson-header">
+        <h2 id="lessonTitle"></h2>
+        <div class="lesson-meta">
+          <span id="displayUser"></span>
+          <span id="displayLanguage"></span>
+          <span id="displayLevel"></span>
+        </div>
+      </div>
+
+      <div id="lessonContent" class="lesson-card"></div>
+
+      <div class="controls">
+        <button id="nextQBtn" onclick="nextQuestion()">Next</button>
+        <button id="quizBtn" class="quiz-btn" onclick="startQuiz()">Take Quiz</button>
+      </div>
+    </section>
+
+    <!-- Quiz Page -->
+    <section id="quizPage" class="page" style="display:none;">
+      <h2>Quiz Time 🎯</h2>
+      <p id="question"></p>
+      <div id="options" class="options-grid"></div>
+      <p id="score"></p>
+      <button id="nextLessonBtn" style="display:none;" onclick="nextLesson()">Continue to Next Lesson</button>
+    </section>
+  </main>
+
+  <!-- History Modal -->
+  <div id="historyModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <button class="close" onclick="closeHistoryModal()">✕</button>
+      <h3>📚 Learning History</h3>
+      <ul id="historyList"></ul>
+      <div class="modal-actions">
+        <button onclick="clearHistory()">Clear History</button>
+        <button onclick="closeHistoryModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Badges Modal -->
+  <div id="badgesModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <button class="close" onclick="closeBadgesModal()">✕</button>
+      <h3>🏅 Badges</h3>
+      <div id="badgeContainer"></div>
+      <div class="modal-actions">
+        <button onclick="clearBadges()">Clear Badges</button>
+        <button onclick="closeBadgesModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal" style="display:none;">
+    <div class="modal-content auth-modal">
+      <button class="close" onclick="closeLoginModal()">✕</button>
+      <h2>Login to Learnova 🔐</h2>
+      <p class="modal-subtitle">Access your saved progress and badges</p>
+      <div id="loginError" class="error-message"></div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input id="loginEmail" type="email" placeholder="Enter your email" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter your password" />
+      </div>
+      <button class="btn-primary btn-full" onclick="handleLogin()">Login</button>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="closeLoginModal(); showSignupModal(); return false;">Sign up here</a></p>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signupModal" class="modal" style="display:none;">
+    <div class="modal-content auth-modal">
+      <button class="close" onclick="closeSignupModal()">✕</button>
+      <h2>Create Account 📝</h2>
+      <p class="modal-subtitle">Save your progress across devices</p>
+      <div id="signupError" class="error-message"></div>
+      <div class="form-group">
+        <label>Username</label>
+        <input id="signupUsername" type="text" placeholder="Choose a username (min 3 characters)" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input id="signupEmail" type="email" placeholder="Enter your email" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input id="signupPassword" type="password" placeholder="Create a password (min 6 characters)" />
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input id="signupConfirmPassword" type="password" placeholder="Confirm your password" />
+      </div>
+      <button class="btn-primary btn-full" onclick="handleSignup()">Create Account</button>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="closeSignupModal(); showLoginModal(); return false;">Login here</a></p>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <button class="close" onclick="closeProfileModal()">✕</button>
+      <h3>👤 User Profile</h3>
+      <div id="profileContent">
+        <p><strong>Username:</strong> <span id="profileUsername"></span></p>
+        <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+        <p><strong>Total Lessons:</strong> <span id="profileLessons"></span></p>
+        <p><strong>Total Badges:</strong> <span id="profileBadges"></span></p>
+      </div>
+      <div class="modal-actions">
+        <button onclick="closeProfileModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
